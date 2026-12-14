@@ -9,7 +9,7 @@ from plone.app.testing import TEST_USER_ID, setRoles
 
 
 class PromptsGetView(PromptsGet, BrowserView):
-    """ The service class as plone:service registers it """
+    pass
 
 
 @patch('interaktiv.kyra.api.base.APIBase._get_token', MagicMock(return_value='test-token'))
