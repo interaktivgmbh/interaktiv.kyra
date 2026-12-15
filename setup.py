@@ -10,6 +10,7 @@ VERSION = '1.1.0'
 REQUIRED = [
     'setuptools',
     'Plone>=6.1',
+    'interaktiv.framework>=15.8.0',
 ]
 EXTRAS = {
     'test': ['plone.app.testing']

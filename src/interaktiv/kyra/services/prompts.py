@@ -2,8 +2,8 @@
 
 import json
 from typing import Dict, Any, Self
-from urllib.parse import parse_qs
 
+import interaktiv.framework as framework
 from ZPublisher.HTTPRequest import HTTPRequest
 from interaktiv.kyra.services.base import ServiceBase
 from plone.dexterity.content import DexterityContent
@@ -17,18 +17,17 @@ class PromptsGet(ServiceBase):
     Endpoint: GET /@prompts
 
     Query Parameters:
-        page: Page number for pagination (default: 1)
-        size: Number of items per page (default: 100)
+        page: Page number for pagination (default: 1, minimum: 1)
+        size: Number of items per page (default: 100, maximum: 100)
     """
 
     page: int
     size: int
 
-    def __init__(self, context, request):
+    def __init__(self, context: DexterityContent, request: HTTPRequest) -> None:
         super().__init__(context, request)
-        self.query = parse_qs(self.request.get('QUERY_STRING'))
-        self.page = self.query.get('page', 1)
-        self.size = self.query.get('size', 100)
+        self.page = framework.request_params.get_int(self.request, 'page', default=1, minimum=1)
+        self.size = framework.request_params.get_int(self.request, 'size', default=100, minimum=1, maximum=100)
 
     # noinspection PyMethodMayBeStatic
     def reply(self) -> Dict[str, Any]:
